@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "confirm-dialog",
+  "type": "registry:component",
+  "title": "confirm-dialog",
+  "description": "A confirmation is a centred result, as the till shows one: its",
+  "dependencies": [
+    "@base-ui/react@1.9.0"
+  ],
+  "registryDependencies": [
+    "@prb/button",
+    "@prb/prb-theme",
+    "@prb/state-illustration"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/confirm-dialog.tsx",
+      "type": "registry:component",
+      "target": "~/src/components/patterns/confirm-dialog.tsx",
+      "content": "import { AlertDialog } from \"@base-ui/react/alert-dialog\";\nimport { StateIllustration } from \"@/components/patterns/state-illustration\";\nimport { Button } from \"@/components/ui/button\";\n\nexport function ConfirmDialog({\n  title,\n  description,\n  confirmLabel,\n  destructive = false,\n  onConfirm,\n  onClose,\n}: {\n  title: React.ReactNode;\n  description: React.ReactNode;\n  confirmLabel: string;\n  destructive?: boolean;\n  onConfirm: () => void;\n  onClose: () => void;\n}) {\n  return (\n    <AlertDialog.Root open onOpenChange={(open) => !open && onClose()}>\n      <AlertDialog.Portal>\n        <AlertDialog.Backdrop\n          data-slot=\"alert-dialog-overlay\"\n          className=\"fixed inset-0 z-50 bg-overlay-dark transition-opacity duration-150 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0\"\n        />\n        <AlertDialog.Popup\n          data-slot=\"alert-dialog-content\"\n          className=\"fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-48px)] w-[400px] max-w-[calc(100vw-48px)] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-xl border border-neutral bg-light shadow-modal transition-[opacity,translate,scale] duration-[180ms] ease-out outline-none data-ending-style:translate-y-[calc(-50%+10px)] data-ending-style:scale-[0.97] data-ending-style:opacity-0 data-starting-style:translate-y-[calc(-50%+10px)] data-starting-style:scale-[0.97] data-starting-style:opacity-0\"\n        >\n          {/* A confirmation is a centred result, as the till shows one: its\n              warning illustration, the question, what follows, then the two\n              choices sharing the footer. */}\n          <div\n            data-slot=\"alert-dialog-body\"\n            className=\"flex min-h-0 flex-col items-center gap-2 overflow-y-auto px-6 pt-6 pb-5 text-center\"\n          >\n            <StateIllustration kind=\"warning\" />\n            <AlertDialog.Title\n              data-slot=\"alert-dialog-title\"\n              className=\"font-sans text-lg font-semibold text-dark\"\n            >\n              {title}\n            </AlertDialog.Title>\n            <AlertDialog.Description\n              data-slot=\"alert-dialog-description\"\n              className=\"max-w-[40ch] font-sans text-sm leading-normal text-neutral\"\n            >\n              {description}\n            </AlertDialog.Description>\n          </div>\n          <div\n            data-slot=\"alert-dialog-footer\"\n            className=\"flex shrink-0 justify-center gap-2 border-t border-neutral bg-neutral-50 px-5 py-4 [&>*]:flex-1\"\n          >\n            <Button variant=\"plain\" onClick={onClose}>\n              Cancel\n            </Button>\n            <Button\n              variant={destructive ? \"destructive\" : \"primary\"}\n              onClick={onConfirm}\n            >\n              {confirmLabel}\n            </Button>\n          </div>\n        </AlertDialog.Popup>\n      </AlertDialog.Portal>\n    </AlertDialog.Root>\n  );\n}\n"
+    }
+  ]
+}

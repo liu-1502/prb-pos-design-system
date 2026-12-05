@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "badge",
+  "description": "02_Whitelabel Base › badge, Style=Round, Boder=Yes: one surface, a 1px",
+  "dependencies": [],
+  "registryDependencies": [
+    "@prb/prb-lib",
+    "@prb/prb-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/badge.tsx",
+      "type": "registry:ui",
+      "content": "import { cn } from \"@/lib/utils\";\n\nexport type BadgeVariant =\n  | \"neutral\"\n  | \"info\"\n  | \"success\"\n  | \"warning\"\n  | \"error\"\n  | \"outline\";\n\nconst variants: Record<BadgeVariant, string> = {\n  neutral: \"border-neutral bg-neutral-50 text-dark\",\n  // Informative is its own blue in the DS, never the brand.\n  info: \"border-informative bg-surface-informative text-informative\",\n  success: \"border-success bg-surface-success text-success\",\n  warning: \"border-warning bg-surface-warning text-warning\",\n  error: \"border-error bg-surface-error text-error\",\n  // Not in the DS: the Neutral badge on a white surface (derived).\n  outline: \"border-neutral bg-light text-dark\",\n};\n\n/*\n * 02_Whitelabel Base › badge, Style=Round, Boder=Yes: one surface, a 1px\n * border and text in the state colour (Neutral: border_neutral, text_dark).\n * Size=24px is pad 4/6 with 12/16 regular; Size=32px is pad 4/8.\n */\nconst sizes = {\n  default: \"h-8 px-2 text-sm\",\n  sm: \"h-6 px-1.5 text-xs\",\n} as const;\n\nexport function Badge({\n  className,\n  variant = \"neutral\",\n  size = \"default\",\n  ...props\n}: React.ComponentProps<\"span\"> & {\n  variant?: BadgeVariant;\n  size?: keyof typeof sizes;\n}) {\n  return (\n    <span\n      data-slot=\"badge\"\n      data-variant={variant}\n      data-size={size}\n      className={cn(\n        \"inline-flex items-center gap-2 rounded-full border font-sans font-normal whitespace-nowrap\",\n        variants[variant],\n        sizes[size],\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\n/** The small badge used inside tables. */\nexport function StatusBadge({\n  tone,\n  children,\n}: {\n  tone: BadgeVariant;\n  children: React.ReactNode;\n}) {\n  return (\n    <Badge variant={tone} size=\"sm\">\n      {children}\n    </Badge>\n  );\n}\n"
+    }
+  ]
+}

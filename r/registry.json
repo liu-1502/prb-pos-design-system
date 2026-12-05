@@ -1,0 +1,623 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "prb",
+  "items": [
+    {
+      "name": "prb-theme",
+      "type": "registry:file",
+      "title": "PRB POS theme",
+      "description": "Tokens (theme.css) and component CSS (components.css). Import both from your app's CSS entry.",
+      "dependencies": [
+        "tw-animate-css"
+      ],
+      "files": [
+        {
+          "path": "src/styles/theme.css",
+          "type": "registry:file",
+          "target": "~/src/styles/prb/theme.css"
+        },
+        {
+          "path": "src/styles/components.css",
+          "type": "registry:file",
+          "target": "~/src/styles/prb/components.css"
+        }
+      ]
+    },
+    {
+      "name": "prb-lib",
+      "type": "registry:lib",
+      "title": "PRB POS helpers",
+      "description": "cn, money/date/number formatting (en-MY, Asia/Kuala_Lumpur), the router bridge, the header slot.",
+      "dependencies": [
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.3.1"
+      ],
+      "files": [
+        {
+          "path": "src/lib/utils.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/format.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/router.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/header-slot.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "badge",
+      "description": "02_Whitelabel Base › badge, Style=Round, Boder=Yes: one surface, a 1px",
+      "dependencies": [],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "button",
+      "description": "The button keeps the original console's look — borders, the raised bevel —",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "checkbox",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react@1.73.0"
+      ],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "date-picker",
+      "description": "02_Whitelabel Base › Date picker menu (Type=Date) and Calendar cell.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react@1.73.0"
+      ],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "dialog",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react@1.73.0"
+      ],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "field",
+      "description": "",
+      "dependencies": [],
+      "registryDependencies": [
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "input",
+      "description": "Types that get no clear button: the browser draws its own control there. */",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react@1.73.0"
+      ],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "menu",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "select",
+      "description": "The one-line select used by every filter bar in the console. */",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react@1.73.0"
+      ],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "switch",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "tabs",
+      "description": "",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "textarea",
+      "description": "",
+      "dependencies": [],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "toast",
+      "description": "Px from the right edge. Pass 12 + 380 + 16 while a 380px side panel",
+      "dependencies": [
+        "lucide-react@1.73.0",
+        "sonner@^2.0.7"
+      ],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "tooltip",
+      "description": "02_Whitelabel Base › Tooltip (1624:27681), Style=Dark: #262626, radius 8,",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-sparkle",
+      "type": "registry:component",
+      "title": "ai-sparkle",
+      "description": "The assistant's sparkle: Lucide's Sparkles, its stroke in the AI gradient",
+      "dependencies": [
+        "lucide-react@1.73.0"
+      ],
+      "registryDependencies": [
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/ai-sparkle.tsx",
+          "type": "registry:component",
+          "target": "~/src/components/patterns/ai-sparkle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:component",
+      "title": "avatar",
+      "description": "",
+      "dependencies": [],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/avatar.tsx",
+          "type": "registry:component",
+          "target": "~/src/components/patterns/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "confirm-dialog",
+      "type": "registry:component",
+      "title": "confirm-dialog",
+      "description": "A confirmation is a centred result, as the till shows one: its",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "@prb/button",
+        "@prb/prb-theme",
+        "@prb/state-illustration"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/confirm-dialog.tsx",
+          "type": "registry:component",
+          "target": "~/src/components/patterns/confirm-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filter-bar",
+      "type": "registry:component",
+      "title": "filter-bar",
+      "description": "The filters over a list. Two filters side by side are set apart by a short",
+      "dependencies": [
+        "lucide-react@1.73.0"
+      ],
+      "registryDependencies": [
+        "@prb/input",
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/filter-bar.tsx",
+          "type": "registry:component",
+          "target": "~/src/components/patterns/filter-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:component",
+      "title": "pagination",
+      "description": "",
+      "dependencies": [],
+      "registryDependencies": [
+        "@prb/button",
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/pagination.tsx",
+          "type": "registry:component",
+          "target": "~/src/components/patterns/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "panel",
+      "type": "registry:component",
+      "title": "panel",
+      "description": "A rule under the header, for a panel whose body is not a form. */",
+      "dependencies": [],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/panel.tsx",
+          "type": "registry:component",
+          "target": "~/src/components/patterns/panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "row-action",
+      "type": "registry:component",
+      "title": "row-action",
+      "description": "A row's action in a table: the DS's stroked button (02_Whitelabel Base ›",
+      "dependencies": [
+        "lucide-react@1.73.0"
+      ],
+      "registryDependencies": [
+        "@prb/button",
+        "@prb/menu",
+        "@prb/prb-lib",
+        "@prb/prb-theme",
+        "@prb/tooltip"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/row-action.tsx",
+          "type": "registry:component",
+          "target": "~/src/components/patterns/row-action.tsx"
+        }
+      ]
+    },
+    {
+      "name": "row-link",
+      "type": "registry:component",
+      "title": "row-link",
+      "description": "Makes a whole table row open a page. Keep a real link to the same page in",
+      "dependencies": [
+        "lucide-react@1.73.0"
+      ],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/row-link.tsx",
+          "type": "registry:component",
+          "target": "~/src/components/patterns/row-link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "setup",
+      "type": "registry:component",
+      "title": "setup",
+      "description": "Outlet setup, built the way the till builds its own Outlet setup screen",
+      "dependencies": [],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/setup.tsx",
+          "type": "registry:component",
+          "target": "~/src/components/patterns/setup.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat-tile",
+      "type": "registry:component",
+      "title": "stat-tile",
+      "description": "",
+      "dependencies": [],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/stat-tile.tsx",
+          "type": "registry:component",
+          "target": "~/src/components/patterns/stat-tile.tsx"
+        }
+      ]
+    },
+    {
+      "name": "state-illustration",
+      "type": "registry:component",
+      "title": "state-illustration",
+      "description": "The till's three state illustrations (prototypes/img/state-*.png), shown as",
+      "dependencies": [],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/state-illustration.tsx",
+          "type": "registry:component",
+          "target": "~/src/components/patterns/state-illustration.tsx"
+        }
+      ]
+    },
+    {
+      "name": "states",
+      "type": "registry:component",
+      "title": "states",
+      "description": "The page this one sits under. It leads the title on the same line —",
+      "dependencies": [
+        "lucide-react@1.73.0"
+      ],
+      "registryDependencies": [
+        "@prb/button",
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/states.tsx",
+          "type": "registry:component",
+          "target": "~/src/components/patterns/states.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:component",
+      "title": "table",
+      "description": "A table that turns its rows into cards when it no longer fits its column.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@prb/prb-lib",
+        "@prb/prb-theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/patterns/table.tsx",
+          "type": "registry:component",
+          "target": "~/src/components/patterns/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prb-rules",
+      "type": "registry:file",
+      "title": "PRB POS rules for Claude Code",
+      "description": "The design system's non-negotiables, as a Claude Code rule.",
+      "files": [
+        {
+          "path": "rules/prb-ds.md",
+          "type": "registry:file",
+          "target": "~/.claude/rules/prb-ds.md"
+        }
+      ]
+    },
+    {
+      "name": "all",
+      "type": "registry:block",
+      "title": "Everything",
+      "description": "The theme, helpers, every component and pattern.",
+      "registryDependencies": [
+        "@prb/prb-theme",
+        "@prb/prb-lib",
+        "@prb/badge",
+        "@prb/button",
+        "@prb/checkbox",
+        "@prb/date-picker",
+        "@prb/dialog",
+        "@prb/field",
+        "@prb/input",
+        "@prb/menu",
+        "@prb/select",
+        "@prb/switch",
+        "@prb/tabs",
+        "@prb/textarea",
+        "@prb/toast",
+        "@prb/tooltip",
+        "@prb/ai-sparkle",
+        "@prb/avatar",
+        "@prb/confirm-dialog",
+        "@prb/filter-bar",
+        "@prb/pagination",
+        "@prb/panel",
+        "@prb/row-action",
+        "@prb/row-link",
+        "@prb/setup",
+        "@prb/stat-tile",
+        "@prb/state-illustration",
+        "@prb/states",
+        "@prb/table"
+      ],
+      "files": []
+    }
+  ]
+}

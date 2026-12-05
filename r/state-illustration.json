@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "state-illustration",
+  "type": "registry:component",
+  "title": "state-illustration",
+  "description": "The till's three state illustrations (prototypes/img/state-*.png), shown as",
+  "dependencies": [],
+  "registryDependencies": [
+    "@prb/prb-lib",
+    "@prb/prb-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/state-illustration.tsx",
+      "type": "registry:component",
+      "target": "~/src/components/patterns/state-illustration.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\n\n/*\n * The till's three state illustrations (prototypes/img/state-*.png), shown as\n * it shows them: 120px, pulled in at the top and bottom, over a centred\n * result — never in a toast or an inline alert. Decorative: the words beside\n * them carry the meaning.\n */\n// Served from the app's public folder: copy public/img/state-*.png from the\n// design system into your app's public/img.\nconst SRC = {\n  success: `${import.meta.env.BASE_URL}img/state-success.png`,\n  fail: `${import.meta.env.BASE_URL}img/state-fail.png`,\n  warning: `${import.meta.env.BASE_URL}img/state-warning.png`,\n} as const;\n\nexport type StateKind = keyof typeof SRC;\n\nexport function StateIllustration({\n  kind,\n  className,\n}: {\n  kind: StateKind;\n  className?: string;\n}) {\n  return (\n    <img\n      src={SRC[kind]}\n      alt=\"\"\n      aria-hidden=\"true\"\n      width={120}\n      height={120}\n      className={cn(\"-mt-3 -mb-2.5 block size-30 object-contain\", className)}\n    />\n  );\n}\n\n/** A centred result: the illustration, a heading if any, the words, then actions. */\nexport function StateResult({\n  kind,\n  title = null,\n  role = \"status\",\n  children,\n  actions = null,\n}: {\n  kind: StateKind;\n  title?: React.ReactNode;\n  role?: \"status\" | \"alert\";\n  children: React.ReactNode;\n  actions?: React.ReactNode;\n}) {\n  return (\n    <div className=\"flex flex-col items-center gap-2 text-center\">\n      <StateIllustration kind={kind} />\n      <div role={role} className=\"flex flex-col items-center gap-1\">\n        {title !== null && (\n          <p className=\"text-lg font-semibold text-dark\">{title}</p>\n        )}\n        <div className=\"max-w-[48ch] text-sm text-neutral\">{children}</div>\n      </div>\n      {actions !== null && (\n        <div className=\"mt-2 flex flex-wrap justify-center gap-2\">{actions}</div>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

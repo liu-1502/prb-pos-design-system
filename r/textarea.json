@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "textarea",
+  "description": "",
+  "dependencies": [],
+  "registryDependencies": [
+    "@prb/prb-lib",
+    "@prb/prb-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/textarea.tsx",
+      "type": "registry:ui",
+      "content": "import { cn } from \"@/lib/utils\";\n\nexport function Textarea({\n  className,\n  ...props\n}: React.ComponentProps<\"textarea\">) {\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      className={cn(\n        \"w-full min-w-0 resize-y rounded-xl border border-neutral bg-light px-3 py-2 font-sans text-sm leading-6 font-normal text-dark transition-control outline-none placeholder:text-neutral hover:border-neutral-hover focus-visible:border-brand disabled:cursor-not-allowed disabled:resize-none disabled:border-disable disabled:bg-neutral-50 disabled:text-disable aria-invalid:border-error\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

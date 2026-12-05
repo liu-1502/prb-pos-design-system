@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:ui",
+  "title": "switch",
+  "description": "",
+  "dependencies": [
+    "@base-ui/react@1.9.0"
+  ],
+  "registryDependencies": [
+    "@prb/prb-lib",
+    "@prb/prb-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/switch.tsx",
+      "type": "registry:ui",
+      "content": "import { Switch as BaseSwitch } from \"@base-ui/react/switch\";\nimport { cn } from \"@/lib/utils\";\n\nexport function Switch({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseSwitch.Root>) {\n  return (\n    <BaseSwitch.Root\n      data-slot=\"switch\"\n      className={cn(\n        // 02_Whitelabel Base › Toggle: 51x31, off bg_overlay-dark, on the brand,\n        // disabled icon_disable; a 27px white knob with the DS's three shadows.\n        \"peer relative inline-flex h-[31px] w-[51px] shrink-0 cursor-pointer rounded-full bg-switch-off transition-control outline-none focus-visible:focus-ring data-checked:bg-brand data-disabled:cursor-not-allowed data-disabled:bg-(--ds-icon-disable)\",\n        className,\n      )}\n      {...props}\n    >\n      <BaseSwitch.Thumb\n        data-slot=\"switch-thumb\"\n        className=\"absolute top-0.5 left-0.5 block size-[27px] rounded-full bg-knob shadow-[0_3px_1px_#0000000f,0_3px_8px_#00000026,0_0_0_1px_#0000000a] transition-[translate] duration-150 ease-out data-checked:translate-x-5 data-disabled:bg-disable\"\n      />\n    </BaseSwitch.Root>\n  );\n}\n"
+    }
+  ]
+}

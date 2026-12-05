@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "filter-bar",
+  "type": "registry:component",
+  "title": "filter-bar",
+  "description": "The filters over a list. Two filters side by side are set apart by a short",
+  "dependencies": [
+    "lucide-react@1.73.0"
+  ],
+  "registryDependencies": [
+    "@prb/input",
+    "@prb/prb-lib",
+    "@prb/prb-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/filter-bar.tsx",
+      "type": "registry:component",
+      "target": "~/src/components/patterns/filter-bar.tsx",
+      "content": "import { Children } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport {\n  SearchIcon,\n} from \"lucide-react\";\nimport { Input, InputGroup, InputPrefix } from \"@/components/ui/input\";\n\n/**\n * The filters over a list. Two filters side by side are set apart by a short\n * light-grey rule; the rule is drawn on the left of the second, so it never\n * hangs at the end of a line when the bar wraps, and a line's first filter\n * loses it to the clip. An action pushed to the end (`ml-auto`, \"New dish\")\n * gets no rule: it is not a filter, and a rule before a lone filter's button\n * reads as a stray mark. On a phone, where they stack, no rule.\n */\nexport function FilterBar({ children }: { children: React.ReactNode }) {\n  const items = Children.toArray(children);\n  return (\n    // 4px of room all round inside the clip, for the focus rings.\n    <div className=\"-mx-1 mb-3 -mt-1 flex flex-wrap items-center gap-3 overflow-hidden px-1 py-1\">\n      {items.map((item, index) => (\n        <div\n          key={index}\n          className={cn(\n            \"relative flex items-center has-[>.ml-auto]:ml-auto\",\n            index > 0 &&\n              \"before:absolute before:top-1/2 before:-left-[6.5px] before:h-6 before:w-px before:-translate-y-1/2 before:bg-line has-[>.ml-auto]:before:hidden max-sm:before:hidden\",\n          )}\n        >\n          {item}\n        </div>\n      ))}\n    </div>\n  );\n}\n\n/** Filters that belong together (From and To), with no rule between them. */\nexport function FilterGroup({ children }: { children: React.ReactNode }) {\n  return <div className=\"flex flex-wrap items-center gap-3\">{children}</div>;\n}\n\nexport function SearchInput({\n  value,\n  onChange,\n  placeholder,\n}: {\n  value: string;\n  onChange: (value: string) => void;\n  placeholder: string;\n}) {\n  return (\n    // At least 256px, and wide enough for its placeholder after the\n    // magnifier and the clear button (36px each), so the hint is never cut\n    // (\"Event type, e.g. login_failure\"). `ch` at the field's 14px.\n    <InputGroup\n      className=\"max-w-full text-sm\"\n      style={{\n        width: `max(16rem, calc(${placeholder.length}ch + 4.5rem + 2px))`,\n      }}\n    >\n      <InputPrefix>\n        <SearchIcon />\n      </InputPrefix>\n      <Input\n        type=\"search\"\n        value={value}\n        onChange={(e) => onChange(e.target.value)}\n        placeholder={placeholder}\n        aria-label={placeholder}\n      />\n    </InputGroup>\n  );\n}\n"
+    }
+  ]
+}

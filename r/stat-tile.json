@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-tile",
+  "type": "registry:component",
+  "title": "stat-tile",
+  "description": "",
+  "dependencies": [],
+  "registryDependencies": [
+    "@prb/prb-lib",
+    "@prb/prb-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/stat-tile.tsx",
+      "type": "registry:component",
+      "target": "~/src/components/patterns/stat-tile.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\nimport { formatPercent } from \"@/lib/format\";\n\nexport function StatTile({\n  label,\n  value,\n  delta = null,\n  hint = null,\n  tone = \"default\",\n}: {\n  label: React.ReactNode;\n  value: React.ReactNode;\n  delta?: number | null;\n  hint?: React.ReactNode;\n  tone?: \"default\" | \"error\";\n}) {\n  return (\n    <div className=\"rounded-2xl border border-neutral bg-light p-4\">\n      <p className=\"text-sm text-neutral\">{label}</p>\n      <p\n        className={cn(\n          \"mt-1.5 font-mono text-display-xs leading-8 font-semibold tracking-tight tabular-nums\",\n          tone === \"error\" ? \"text-error\" : \"text-dark\",\n        )}\n      >\n        {value}\n      </p>\n      <div className=\"mt-1 flex items-center gap-2 text-xs\">\n        {delta !== null && (\n          <span\n            className={cn(\n              \"font-medium tabular-nums\",\n              delta > 0 && \"text-success\",\n              delta < 0 && \"text-error\",\n              delta === 0 && \"text-neutral\",\n            )}\n          >\n            {formatPercent(delta, { signed: true })}\n          </span>\n        )}\n        {hint !== null && (\n          <span className={tone === \"error\" ? \"text-error\" : \"text-neutral\"}>\n            {hint}\n          </span>\n        )}\n      </div>\n    </div>\n  );\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination",
+  "type": "registry:component",
+  "title": "pagination",
+  "description": "",
+  "dependencies": [],
+  "registryDependencies": [
+    "@prb/button",
+    "@prb/prb-lib",
+    "@prb/prb-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/pagination.tsx",
+      "type": "registry:component",
+      "target": "~/src/components/patterns/pagination.tsx",
+      "content": "import { Button } from \"@/components/ui/button\";\nimport { formatCount } from \"@/lib/format\";\n\nexport function TablePagination({\n  rowCount,\n  noun,\n  pageIndex,\n  pageCount,\n  canPrevious,\n  canNext,\n  onPrevious,\n  onNext,\n}: {\n  rowCount: number;\n  noun: readonly [string, string];\n  pageIndex: number;\n  pageCount: number;\n  canPrevious: boolean;\n  canNext: boolean;\n  onPrevious: () => void;\n  onNext: () => void;\n}) {\n  return (\n    <div className=\"mt-4 flex items-center justify-between gap-4 text-sm text-neutral\">\n      <span>{formatCount(rowCount, noun)}</span>\n      {pageCount > 1 && (\n        <div className=\"flex items-center gap-3\">\n          <span>\n            Page {pageIndex + 1} of {pageCount}\n          </span>\n          <Button\n            variant=\"plain\"\n            size=\"compact\"\n            onClick={onPrevious}\n            disabled={!canPrevious}\n          >\n            Previous\n          </Button>\n          <Button\n            variant=\"plain\"\n            size=\"compact\"\n            onClick={onNext}\n            disabled={!canNext}\n          >\n            Next\n          </Button>\n        </div>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

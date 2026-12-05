@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "row-link",
+  "type": "registry:component",
+  "title": "row-link",
+  "description": "Makes a whole table row open a page. Keep a real link to the same page in",
+  "dependencies": [
+    "lucide-react@1.73.0"
+  ],
+  "registryDependencies": [
+    "@prb/prb-lib",
+    "@prb/prb-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/row-link.tsx",
+      "type": "registry:component",
+      "target": "~/src/components/patterns/row-link.tsx",
+      "content": "import {\n  ChevronRightIcon,\n} from \"lucide-react\";\nimport { useRouter } from \"@/lib/router\";\n\n/**\n * Makes a whole table row open a page. Keep a real link to the same page in\n * one cell: the row click is for the mouse, the link for keyboard and screen\n * readers, and a click on any link or button inside the row is left to it.\n * Cmd/Ctrl-click opens a new tab, as on the link.\n */\nexport function useRowLink() {\n  const navigate = useRouter().useNavigate();\n  return (href: string) => ({\n    className: \"group cursor-pointer\",\n    onClick: (event: React.MouseEvent<HTMLTableRowElement>) => {\n      if ((event.target as Element).closest(\"a, button, input, label\")) return;\n      if (event.metaKey || event.ctrlKey)\n        // A new tab needs the app's base path; navigate() adds it itself.\n        window.open(import.meta.env.BASE_URL.replace(/\\/$/, \"\") + href, \"_blank\");\n      else navigate(href);\n    },\n  });\n}\n\n/** The chevron at the end of a row that opens a page — the cue before a hover. */\nexport function RowChevron() {\n  return (\n    <ChevronRightIcon\n      aria-hidden=\"true\"\n      className=\"size-4 text-neutral group-hover:text-dark\"\n    />\n  );\n}\n\n/** Link classes for the cell that names the row: underlined while the row is hovered. */\nexport const ROW_LINK = \"font-medium text-brand group-hover:underline hover:underline\";\n"
+    }
+  ]
+}

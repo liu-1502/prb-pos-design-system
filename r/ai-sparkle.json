@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-sparkle",
+  "type": "registry:component",
+  "title": "ai-sparkle",
+  "description": "The assistant's sparkle: Lucide's Sparkles, its stroke in the AI gradient",
+  "dependencies": [
+    "lucide-react@1.73.0"
+  ],
+  "registryDependencies": [
+    "@prb/prb-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/ai-sparkle.tsx",
+      "type": "registry:component",
+      "target": "~/src/components/patterns/ai-sparkle.tsx",
+      "content": "import { SparklesIcon } from \"lucide-react\";\nimport { useId } from \"react\";\n\n/**\n * The assistant's sparkle: Lucide's Sparkles, its stroke in the AI gradient\n * (brand green to the gold of the assistant; both follow dark mode). One mark\n * for the assistant wherever it shows: on \"Ask assistant\", and as the star on\n * the assistant's avatar (`AiStar`). Icons in the DS are Lucide only.\n */\nexport function AiSparkle({\n  size = 18,\n  className,\n}: {\n  size?: number;\n  className?: string;\n}) {\n  const id = useId();\n  return (\n    <SparklesIcon size={size} stroke={`url(#${id})`} aria-hidden=\"true\" className={className}>\n      <defs>\n        <linearGradient id={id} x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n          <stop offset=\"0\" stopColor=\"var(--ds-ai-from)\" />\n          <stop offset=\"1\" stopColor=\"var(--ds-ai-to)\" />\n        </linearGradient>\n      </defs>\n    </SparklesIcon>\n  );\n}\n\n/**\n * The sparkle on the assistant's avatar, over its top-right corner. Put it\n * inside a `relative` box the avatar fills; it scales with that box (`.ai-s`\n * in components.css).\n */\nexport function AiStar() {\n  return <AiSparkle className=\"ai-s\" />;\n}\n"
+    }
+  ]
+}

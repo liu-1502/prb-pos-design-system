@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:component",
+  "title": "avatar",
+  "description": "",
+  "dependencies": [],
+  "registryDependencies": [
+    "@prb/prb-lib",
+    "@prb/prb-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/avatar.tsx",
+      "type": "registry:component",
+      "target": "~/src/components/patterns/avatar.tsx",
+      "content": "import { cn } from \"@/lib/utils\";\n\nexport function Avatar({\n  className,\n  tone = \"tint\",\n  size = \"default\",\n  ...props\n}: React.ComponentProps<\"span\"> & {\n  tone?: \"tint\" | \"warm\";\n  size?: \"default\" | \"sm\";\n}) {\n  return (\n    <span\n      data-slot=\"avatar\"\n      className={cn(\n        \"relative flex shrink-0 items-center justify-center overflow-hidden rounded-full font-sans text-xs font-semibold select-none\",\n        size === \"default\" ? \"size-6\" : \"size-5\",\n        tone === \"warm\"\n          ? \"bg-neutral-50 text-dark\"\n          : \"bg-brand-pressed text-brand\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function AvatarFallback({\n  className,\n  ...props\n}: React.ComponentProps<\"span\">) {\n  return (\n    <span\n      data-slot=\"avatar-fallback\"\n      className={cn(\"flex size-full items-center justify-center\", className)}\n      {...props}\n    />\n  );\n}\n\nexport function initials(name: string) {\n  return name\n    .split(\" \")\n    .map((part) => part[0])\n    .join(\"\")\n    .slice(0, 2);\n}\n"
+    }
+  ]
+}
