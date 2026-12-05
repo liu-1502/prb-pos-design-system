@@ -1,4 +1,4 @@
-import { MenuIcon, MoonIcon, SunIcon, XIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, MenuIcon, MoonIcon, SunIcon, XIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonClasses } from "@/components/ui/button";
@@ -108,6 +108,18 @@ export function App() {
       <RouterProvider value={router}>
         <TooltipProvider>
           <div className="min-h-dvh bg-light text-dark">
+            {/* Keyboard users skip the header and the 30-odd menu links. A hash
+                link would change the route, so it moves focus by hand. */}
+            <a
+              href="#content"
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById("content")?.focus();
+              }}
+              className={buttonClasses("outline", "default", "fixed top-2 left-2 z-50 -translate-y-[200%] focus-visible:translate-y-0")}
+            >
+              {t("Skip to content", "Đến nội dung chính")}
+            </a>
             <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-neutral bg-light px-4">
               <Button
                 variant="plain"
@@ -176,8 +188,9 @@ export function App() {
                   </div>
                 ))}
               </nav>
-              <main className="min-w-0 flex-1">
+              <main id="content" tabIndex={-1} className="min-w-0 flex-1 outline-none">
                 <Page />
+                <Pager path={path} lang={lang} />
               </main>
             </div>
             <DocSearch open={searching} onOpenChange={setSearching} />
@@ -186,5 +199,39 @@ export function App() {
         </TooltipProvider>
       </RouterProvider>
     </LangContext.Provider>
+  );
+}
+
+/** Previous and next page in menu order, at the foot of every page. */
+function Pager({ path, lang }: { path: string; lang: Lang }) {
+  const n = ALL_ITEMS.findIndex((i) => i.path === path);
+  if (n < 0) return null;
+  const prev = ALL_ITEMS[n - 1];
+  const next = ALL_ITEMS[n + 1];
+  const t = <T,>(en: T, vi: T) => (lang === "en" ? en : vi);
+  const card = "group flex flex-col gap-1 rounded-xl border border-neutral p-4 transition-control outline-none hover:border-brand hover:bg-brand-hover focus-visible:focus-ring";
+  return (
+    <nav aria-label={t("Previous and next page", "Trang trước và trang sau")} className="mx-auto grid w-full max-w-[880px] grid-cols-2 gap-3 px-6 pb-24 max-sm:px-4">
+      {prev ? (
+        <a href={`#${prev.path}`} rel="prev" className={card}>
+          <span className="flex items-center gap-1 text-xs text-neutral">
+            <ArrowLeftIcon size={16} aria-hidden="true" className="text-icon-neutral transition-transform group-hover:-translate-x-0.5 group-hover:text-icon-brand" />
+            {t("Previous", "Trang trước")}
+          </span>
+          <span className="truncate text-sm font-semibold text-dark">{prev.label[lang]}</span>
+        </a>
+      ) : (
+        <span />
+      )}
+      {next && (
+        <a href={`#${next.path}`} rel="next" className={cn(card, "items-end text-right")}>
+          <span className="flex items-center gap-1 text-xs text-neutral">
+            {t("Next", "Trang sau")}
+            <ArrowRightIcon size={16} aria-hidden="true" className="text-icon-neutral transition-transform group-hover:translate-x-0.5 group-hover:text-icon-brand" />
+          </span>
+          <span className="max-w-full truncate text-sm font-semibold text-dark">{next.label[lang]}</span>
+        </a>
+      )}
+    </nav>
   );
 }

@@ -15,14 +15,17 @@ export type ButtonSize = "default" | "compact" | "icon" | "icon-compact";
 /*
  * The button keeps the original console's look — borders, the raised bevel —
  * on the DS colours, with 14px text, by decision. Only its radius follows the
- * DS: 12px, the same as the input fields.
+ * DS: 12px, the same as the input fields. Filled buttons (primary,
+ * destructive) have a transparent border, so the fill runs to the edge: in
+ * dark, border-brand and border-error are lighter than the fill and would
+ * draw an outline round it.
  */
 const base =
   "group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 border font-sans font-medium whitespace-nowrap transition-control outline-none select-none focus-visible:focus-ring data-disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:shrink-0";
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "border-brand bg-brand text-light hover:border-brand-dark hover:bg-brand-dark active:border-brand active:bg-brand-dark data-disabled:border-disable data-disabled:bg-disable data-disabled:text-disable",
+    "border-transparent bg-brand text-light hover:bg-brand-dark active:bg-brand-dark data-disabled:border-disable data-disabled:bg-disable data-disabled:text-disable",
   secondary:
     "border-neutral bg-neutral-100 text-dark hover:bg-neutral-100 active:bg-neutral-100 data-disabled:border-disable data-disabled:bg-disable data-disabled:text-disable data-popup-open:bg-neutral-100",
   outline:
@@ -32,7 +35,7 @@ const variants: Record<ButtonVariant, string> = {
   plain:
     "border-neutral bg-light text-dark hover:bg-neutral-50 active:bg-neutral-100 data-disabled:border-disable data-disabled:bg-light data-disabled:text-disable",
   destructive:
-    "border-error bg-error text-light hover:bg-error-hover data-disabled:border-disable data-disabled:bg-disable data-disabled:text-disable",
+    "border-transparent bg-error text-light hover:bg-error-hover data-disabled:border-disable data-disabled:bg-disable data-disabled:text-disable",
 };
 
 const sizes: Record<ButtonSize, string> = {

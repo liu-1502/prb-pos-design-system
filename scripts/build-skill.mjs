@@ -11,7 +11,10 @@ rmSync(stage, { recursive: true, force: true });
 mkdirSync(join(dir, "references"), { recursive: true });
 
 cpSync(join(root, "skill/SKILL.md"), join(dir, "SKILL.md"));
-for (const f of ["rules.md", "ux-writing.md", "decisions.md"]) cpSync(join(root, "content/vi", f), join(dir, "references", f));
+// Docs links (#/page) point at the live docs, so they still work inside the skill.
+const DOCS = "https://liu-1502.github.io/prb-pos-design-system/";
+for (const f of ["rules.md", "ux-writing.md", "decisions.md"])
+  writeFileSync(join(dir, "references", f), read(join("content/vi", f)).replaceAll("](#/", `](${DOCS}#/`));
 cpSync(join(root, "HUONG-DAN-CAI-DAT.md"), join(dir, "references/install.md"));
 
 // tokens.md, from theme.css

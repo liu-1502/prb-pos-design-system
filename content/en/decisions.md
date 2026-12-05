@@ -8,7 +8,7 @@ This DS comes from the Figma file **02_Whitelabel Base**. Most tokens take that 
 |---|---|---|---|
 | Brand colour | Blue (`#2570eb`, Blue/800, /950…) | Leaf: `#0b5144` / `#083e34`, tints `#eef4f0` / `#dcebe3` | The POS brand is green; Blue stays only for the informative state. |
 | Input and button text | 16/24 | 14 | The console is dense; 16 is too big beside 14px tables. |
-| Buttons | Flat | The console's raised bevel, with the DS's 12 radius | HQ design decision. |
+| Buttons | Flat | The console's raised bevel in light, flat in dark; the DS's 12 radius | HQ design decision. Flat in dark asked for by design on 05/12: the bevel read as a cartoon outline. |
 | Text link | Blue/700, hover Blue/900 | Leaf 800, hover Leaf 950 | Follows the brand. |
 | Dark mode | None | Yes, the `.dark` class (derived values, below) | Asked for by design on 05/12. Values await the DS owner's review. |
 | Dropdown menu | No component in the DS | `Menu` on the DS popup surface (radius 12, `shadow-modal`) | |
@@ -27,14 +27,7 @@ This DS comes from the Figma file **02_Whitelabel Base**. Most tokens take that 
 
 ## Dark mode (all derived)
 
-The original DS has no dark values. The `.dark` block in `theme.css` is the console's proposal, by these rules:
-
-- Same roles as light: `text-dark` is still the main text, `bg-light` still the page.
-- Page `#141414`, raised layers lighter (`#1c1c1c`, `#262626`).
-- Text at 4.5:1 or more on its background (main text 15.7:1, secondary 7.3:1).
-- The brand lifts to `#17735f` so filled buttons still stand out on dark; white text on it is 5.75:1. Brand text and borders use `#6dcbab`.
-- Raised layers get an 8% white hairline, because a shadow doesn't show on dark.
-- Status colours lighter (`#ff6b6b`, `#5ccb5c`, `#6aa5ff`); warning keeps `#f9a006`.
+The original DS has no dark values. Every value in the `.dark` block of `theme.css` is derived; how they were chosen and their contrast are on [Dark mode](#/dark-mode).
 
 ## Open: for the DS owner to decide
 
@@ -49,4 +42,4 @@ The original DS has no dark values. The `.dark` block in `theme.css` is the cons
 | Success text on its fill | `text-success` on `bg-surface-success` 3.25:1 | As the DS | Below AA. |
 | Informative text on its fill | `text-informative` on `bg-surface-informative` 4.17:1 | As the DS | Just below AA. |
 | Error text on its fill | `text-error` on `bg-surface-error` 4.22:1 | As the DS | Just below AA. The dark values all pass (see Dark mode › Contrast). |
-| All dark values | None | Derived (above) | Needs the DS owner's review before customers see it. |
+| All dark values | None | Derived (see Dark mode) | Needs the DS owner's review before customers see it. |

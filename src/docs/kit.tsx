@@ -21,7 +21,7 @@ export function DocPage({
   children: React.ReactNode;
 }) {
   return (
-    <article className="mx-auto w-full max-w-[880px] px-6 pt-8 pb-24 max-sm:px-4">
+    <article className="mx-auto w-full max-w-[880px] px-6 pt-8 pb-12 max-sm:px-4">
       <h1 className="text-display-xs font-semibold tracking-tight text-dark">{title}</h1>
       {lead && <p className="mt-2 max-w-[680px] text-md text-neutral">{lead}</p>}
       {imports && <Code className="mt-4">{imports}</Code>}
@@ -87,7 +87,7 @@ export function Code({ children, className }: { children: string; className?: st
         variant="plain"
         size="icon-compact"
         aria-label={copied ? t("Copied", "Đã chép") : t("Copy code", "Chép code")}
-        className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+        className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
         onClick={() => {
           void navigator.clipboard.writeText(children);
           setCopied(true);
