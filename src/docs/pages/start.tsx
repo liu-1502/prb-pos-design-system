@@ -1,39 +1,54 @@
-import { ArrowRightIcon, BlocksIcon, BookOpenIcon, PaletteIcon, SparklesIcon } from "lucide-react";
+import { ArrowRightIcon, BlocksIcon, BookOpenTextIcon, PaletteIcon } from "lucide-react";
 import { StatusBadge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { AiSparkle } from "@/components/patterns/ai-sparkle";
 import { Panel } from "@/components/patterns/panel";
+import { cn } from "@/lib/utils";
 import { useT } from "../i18n";
-import { C, Code, DocPage, Section } from "../kit";
+import { REPO_URL, C, Code, DocPage, Section } from "../kit";
+
+/* Each card leads with its icon on a tile in its own colour, so the four
+   read apart at a glance. One hue per card: the icon and its tile tint. */
+const tiles = {
+  brand: "bg-surface-brand-light text-icon-brand",
+  informative: "bg-surface-informative text-icon-informative",
+  warning: "bg-surface-warning text-icon-warning",
+  // The assistant's own tint: the same green-to-gold as its launcher.
+  ai: "bg-[linear-gradient(135deg,var(--ds-bg-brand-pressed),var(--ds-ai-tint))]",
+};
 
 export function Home() {
   const t = useT();
   const cards = [
-    { icon: PaletteIcon, title: t("Foundations", "Nền tảng"), text: t("Colour, type, radius, spacing: every Figma variable is a class.", "Màu, chữ, bo góc, khoảng cách: mỗi biến Figma là một class."), href: "#/colors" },
-    { icon: BlocksIcon, title: t("Components and patterns", "Component và mẫu"), text: t("14 components and 13 patterns from the HQ console, with demos and props.", "14 component, 13 mẫu dựng sẵn từ console HQ, có demo và props."), href: "#/button" },
-    { icon: BookOpenIcon, title: t("Rules and UX writing", "Quy tắc và UX writing"), text: t("The component picker, forms, tables, and how to write buttons, errors and toasts.", "Cây chọn component, form, bảng, cách viết nút, lỗi, toast."), href: "#/rules" },
-    { icon: SparklesIcon, title: t("Claude skill", "Skill cho Claude"), text: t("So Claude builds screens and writes copy by this DS.", "Để Claude dựng màn và viết copy đúng DS này."), href: "#/skill" },
+    { icon: <PaletteIcon size={24} strokeWidth={1.75} />, tile: tiles.brand, title: t("Foundations", "Nền tảng"), text: t("Colour, type, radius, spacing: every Figma variable is a class.", "Màu, chữ, bo góc, khoảng cách: mỗi biến Figma là một class."), href: "#/colors" },
+    { icon: <BlocksIcon size={24} strokeWidth={1.75} />, tile: tiles.informative, title: t("Components and patterns", "Component và mẫu"), text: t("14 components and 13 patterns from the HQ console, with demos and props.", "14 component, 13 mẫu dựng sẵn từ console HQ, có demo và props."), href: "#/button" },
+    { icon: <BookOpenTextIcon size={24} strokeWidth={1.75} />, tile: tiles.warning, title: t("Rules and UX writing", "Quy tắc và UX writing"), text: t("The component picker, forms, tables, and how to write buttons, errors and toasts.", "Cây chọn component, form, bảng, cách viết nút, lỗi, toast."), href: "#/rules" },
+    { icon: <AiSparkle size={24} />, tile: tiles.ai, title: t("Claude skill", "Skill cho Claude"), text: t("So Claude builds screens and writes copy by this DS.", "Để Claude dựng màn và viết copy đúng DS này."), href: "#/skill" },
   ];
   return (
     <DocPage
       title="PRB POS Design System"
       lead={t(
-        <>The design system of PRB POS: the HQ console and the till. Based on the Figma file <strong>02_Whitelabel Base</strong>, in the Leaf green brand, built from the running HQ console. Light by default, with a dark theme. This site is built with the system’s own components.</>,
-        <>Hệ thống thiết kế cho PRB POS: console HQ và màn till. Dựa trên Figma <strong>02_Whitelabel Base</strong>, màu thương hiệu xanh Leaf, dựng từ chính console HQ đang chạy. Mặc định light, có theme dark. Trang này được dựng bằng chính các component của DS.</>,
+        "The design system of PRB POS, for the HQ console and the till. Light by default, with a dark theme. This site is built with the system’s own components.",
+        "Hệ thống thiết kế của PRB POS, dùng cho console HQ và màn till. Mặc định light, có theme dark. Trang này được dựng bằng chính các component của DS.",
       )}
     >
       <div className="grid gap-3 sm:grid-cols-2">
-        {cards.map(({ icon: Icon, title, text, href }) => (
+        {cards.map(({ icon, tile, title, text, href }) => (
           <a
             key={href}
             href={href}
             className="group flex flex-col gap-2 rounded-2xl border border-neutral bg-light p-5 transition-control outline-none hover:border-brand hover:bg-brand-hover focus-visible:focus-ring"
           >
-            <span className="grid size-10 place-items-center rounded-xl bg-brand-light text-icon-brand">
-              <Icon size={20} aria-hidden="true" />
+            <span
+              aria-hidden="true"
+              className={cn("mb-2 grid size-12 place-items-center rounded-2xl transition-transform duration-200 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none", tile)}
+            >
+              {icon}
             </span>
             <span className="flex items-center gap-1 text-md font-semibold text-dark">
               {title}
-              <ArrowRightIcon size={16} aria-hidden="true" className="text-icon-neutral transition-transform group-hover:translate-x-0.5" />
+              <ArrowRightIcon size={16} aria-hidden="true" className="text-icon-neutral transition-transform group-hover:translate-x-0.5 group-hover:text-icon-brand" />
             </span>
             <span className="text-sm text-neutral">{text}</span>
           </a>
@@ -155,8 +170,21 @@ document.documentElement.classList.toggle("dark", on);`}</Code>
           {t("And install the", "Và cài skill")} <C>prb-pos-ds</C> {t("skill (see Claude skill).", "(xem trang Skill cho Claude).")}
         </p>
       </Section>
-      <Section title={t("Run these docs locally", "Chạy trang tài liệu ở máy")}>
-        <Code>{`cd design-system
+      <Section
+        title={t("Source", "Mã nguồn")}
+        description={t(
+          "You install from the registry above. Clone only to read the source, see what changed between versions, or build these docs.",
+          "Cài đặt thì dùng registry ở trên. Chỉ clone khi cần đọc mã nguồn, xem bản mới đổi gì, hoặc tự build trang tài liệu này.",
+        )}
+      >
+        <p className="text-sm text-dark">
+          {t("Code, history and issues:", "Mã nguồn, lịch sử thay đổi, báo lỗi:")}{" "}
+          <a href={REPO_URL} target="_blank" rel="noreferrer" className="font-medium text-link underline-offset-2 outline-none hover:text-link-hover hover:underline focus-visible:focus-ring">
+            {REPO_URL.replace("https://", "")}
+          </a>
+        </p>
+        <Code>{`git clone ${REPO_URL}.git
+cd prb-pos-design-system
 npm install
 npm run dev          # http://localhost:5173
 npm run build        # registry + skill + ${t("static site in", "trang tĩnh vào")} dist/`}</Code>

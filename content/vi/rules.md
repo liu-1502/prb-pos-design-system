@@ -11,7 +11,7 @@
 5. **Mọi phần tử bấm được có focus ring** (`focus-visible:focus-ring`) và vùng chạm tối thiểu 40px ở cỡ mặc định (32px chỉ cho nút trong hàng bảng, `size="compact"`). Nút chỉ có icon thì vuông: `size="icon"` (40), hoặc `size="icon-compact"` (32) trong hàng bảng.
 6. **Tiền, ngày, số đi qua `@/lib/format`.** `formatMoney("4.5")` → `RM 4.50`; `formatDate` → `3 Dec 2026`; múi giờ Asia/Kuala_Lumpur. Không tự ghép chuỗi.
 7. **Một đối tượng một họ màu.** Trạng thái cảnh báo tô cả đối tượng màu warning, không pha brand với màu trạng thái trên cùng một thẻ.
-8. **Icon chỉ dùng Lucide** (`lucide-react`, nét 2px): cỡ 16 trong nút và bảng, 18 cho nút chỉ có icon và sidebar. Không dùng bộ icon khác, không tự vẽ icon bằng SVG. Cờ và hình minh họa không tính là icon.
+8. **Icon chỉ dùng Lucide** (`lucide-react`, nét 2px): cỡ 16 trong nút và bảng, 18 cho nút chỉ có icon và sidebar. Không dùng bộ icon khác, không tự vẽ icon bằng SVG. Cờ, hình minh họa và logo thương hiệu (GitHub) không tính là icon.
 
 ## Chọn component
 

@@ -30,6 +30,9 @@ export function DocPage({
   );
 }
 
+/** The DS source on GitHub (public). */
+export const REPO_URL = "https://github.com/liu-1502/prb-pos-design-system";
+
 /** A heading's anchor: the same rule as Markdown headings, so search can link to either. */
 export const slug = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
 

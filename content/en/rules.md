@@ -11,7 +11,7 @@ Read this before building a screen. Every rule has a reason; when one doesn't fi
 5. **Everything clickable has a focus ring** (`focus-visible:focus-ring`) and a 40px target at the default size (32px only for buttons in a table row, `size="compact"`). A button with only an icon is square: `size="icon"` (40), or `size="icon-compact"` (32) in a table row.
 6. **Money, dates and numbers go through `@/lib/format`.** `formatMoney("4.5")` → `RM 4.50`; `formatDate` → `3 Dec 2026`; time zone Asia/Kuala_Lumpur. Never build the string yourself.
 7. **One object, one hue.** A warning state colours the whole object in warning; don't mix the brand with a status colour on one card.
-8. **Icons are Lucide only** (`lucide-react`, 2px stroke): 16 in buttons and tables, 18 for icon-only buttons and the sidebar. No other icon set, no hand-drawn SVG icons. Flags and illustrations aren't icons.
+8. **Icons are Lucide only** (`lucide-react`, 2px stroke): 16 in buttons and tables, 18 for icon-only buttons and the sidebar. No other icon set, no hand-drawn SVG icons. Flags, illustrations and brand logos (GitHub) aren't icons.
 
 ## Picking a component
 
