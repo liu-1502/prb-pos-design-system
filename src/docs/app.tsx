@@ -202,10 +202,11 @@ export function App() {
   );
 }
 
-/** Previous and next page in menu order, at the foot of every page. */
+/** Previous and next page in menu order, at the foot of every page but the
+    home page, whose cards already lead on (a lone Next there sat off to one side). */
 function Pager({ path, lang }: { path: string; lang: Lang }) {
   const n = ALL_ITEMS.findIndex((i) => i.path === path);
-  if (n < 0) return null;
+  if (n <= 0) return null;
   const prev = ALL_ITEMS[n - 1];
   const next = ALL_ITEMS[n + 1];
   const t = <T,>(en: T, vi: T) => (lang === "en" ? en : vi);
