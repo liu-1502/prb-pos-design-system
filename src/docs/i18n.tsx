@@ -55,7 +55,7 @@ const LANGS: { value: Lang; label: string; name: string; Flag: typeof FlagVN }[]
 /** EN | VI, each with its flag. A two-option segmented control. */
 export function LangSwitch({ value, onChange }: { value: Lang; onChange: (lang: Lang) => void }) {
   return (
-    <div role="group" aria-label="Language" className="inline-flex h-8 rounded-xl border border-neutral bg-neutral-50 p-0.5">
+    <div role="group" aria-label="Language" className="inline-flex h-10 rounded-xl border border-neutral bg-neutral-50 p-0.5">
       {LANGS.map(({ value: v, label, name, Flag }) => (
         <button
           key={v}

@@ -2,15 +2,16 @@
 
 Đọc trang này trước khi dựng một màn. Mỗi quy tắc có lý do; khi một quy tắc không khớp với màn bạn đang làm, hỏi chủ DS thay vì tự lách.
 
-## Bảy điều không thương lượng
+## Tám điều không thương lượng
 
 1. **Chỉ dùng class ngữ nghĩa.** `text-dark`, `bg-brand`, `border-neutral`, `bg-surface-error`. Không viết mã màu (`#0b5144`, `text-[#262626]`), không dùng palette Tailwind (`text-gray-500` không tồn tại: palette đã tắt).
 2. **Chỉ dùng component của DS** cho những gì DS có: nút, ô nhập, select, chọn ngày, checkbox, switch, tabs, badge, dialog, menu, tooltip, toast, bảng. Không dựng lại bằng `<button>` hay `<select>` trần.
 3. **Light là mặc định; dark bật bằng class `.dark` trên `<html>`.** Mọi token đã có giá trị dark, nên component không cần class `dark:`. Không viết `dark:bg-…` trong component; thiếu màu nào thì thêm token trong `theme.css`.
 4. **Chữ trên giao diện bằng tiếng Anh**, viết theo [UX writing](#/ux-writing): sentence case, nút là động từ, lỗi nói cách sửa.
-5. **Mọi phần tử bấm được có focus ring** (`focus-visible:focus-ring`) và vùng chạm tối thiểu 40px ở cỡ mặc định (32px chỉ cho nút trong hàng bảng, `size="compact"`).
+5. **Mọi phần tử bấm được có focus ring** (`focus-visible:focus-ring`) và vùng chạm tối thiểu 40px ở cỡ mặc định (32px chỉ cho nút trong hàng bảng, `size="compact"`). Nút chỉ có icon thì vuông: `size="icon"` (40), hoặc `size="icon-compact"` (32) trong hàng bảng.
 6. **Tiền, ngày, số đi qua `@/lib/format`.** `formatMoney("4.5")` → `RM 4.50`; `formatDate` → `3 Dec 2026`; múi giờ Asia/Kuala_Lumpur. Không tự ghép chuỗi.
 7. **Một đối tượng một họ màu.** Trạng thái cảnh báo tô cả đối tượng màu warning, không pha brand với màu trạng thái trên cùng một thẻ.
+8. **Icon chỉ dùng Lucide** (`lucide-react`, nét 2px): cỡ 16 trong nút và bảng, 18 cho nút chỉ có icon và sidebar. Không dùng bộ icon khác, không tự vẽ icon bằng SVG. Cờ và hình minh họa không tính là icon.
 
 ## Chọn component
 
@@ -85,8 +86,7 @@
 - Không cuộn ngang: khi bảng không vừa, `Table` tự chuyển thành thẻ; giữ ít cột để điều đó ít xảy ra.
 - Phân trang 20 hàng; câu đếm dùng `formatCount(n, ["dish", "dishes"])`.
 
-## Khoảng cách và lưới
+## Khoảng cách, bo góc, bóng
 
-- Bước 4px. Trong khối: 8, 12, 16. Giữa các khối: 24. Lề trang: 24 (tablet), 16 (điện thoại).
-- Bo góc: ô nhập, nút, popup, bảng 12 (`rounded-xl`); khối cài đặt 16 (`rounded-2xl`); badge, mục menu 8 (`rounded-lg`).
-- Bóng: chỉ popup, dialog, tooltip (`shadow-modal`) và toast (`shadow-toast`). Thẻ, bảng dùng viền, không dùng bóng.
+- Bước 4px: trong khối 8 đến 16, giữa các khối 24, lề trang 24 trên tablet và 16 trên điện thoại. Đủ các trường hợp ở trang [Khoảng cách](#/spacing).
+- Thẻ và bảng dùng viền, không dùng bóng; chỉ lớp nổi (popup, dialog, toast) có bóng. Bo góc: 12 cho nút, ô nhập, popup, bảng; 16 cho khối cài đặt, dialog; 8 cho badge, mục menu; danh sách đủ ở trang [Bo góc và bóng](#/elevation).

@@ -471,7 +471,7 @@ export function IconsPage() {
         <Code>{`import { PlusIcon } from "lucide-react";
 
 <Button><PlusIcon size={16} aria-hidden="true" />New dish</Button>
-<Button variant="plain" size="compact" aria-label="Edit Nasi Lemak"><PencilIcon size={16} /></Button>`}</Code>
+<Button variant="plain" size="icon" aria-label="Edit Nasi Lemak"><PencilIcon size={18} aria-hidden="true" /></Button>`}</Code>
         <DoDont
           dos={[
             t("An icon beside text is aria-hidden; an icon alone gives its button an aria-label.", "Icon đi kèm chữ thì aria-hidden; icon đứng một mình thì nút có aria-label."),

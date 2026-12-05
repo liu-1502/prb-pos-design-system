@@ -45,7 +45,7 @@ export function ButtonPage() {
         <PropsTable
           rows={[
             { name: "variant", type: '"primary" | "outline" | "secondary" | "plain" | "ghost" | "destructive"', default: '"primary"' },
-            { name: "size", type: '"default" | "compact"', default: '"default"', note: t("compact (32px) only in table rows; no bevel.", "compact (32px) chỉ trong hàng bảng; không có bevel.") },
+            { name: "size", type: '"default" | "compact" | "icon" | "icon-compact"', default: '"default"', note: t("compact (32px) only in table rows, no bevel. An icon alone is square: icon 40×40, icon-compact 32×32 in a table row; give it an aria-label.", "compact (32px) chỉ trong hàng bảng, không có bevel. Nút chỉ có icon thì vuông: icon 40×40, icon-compact 32×32 trong hàng bảng; nhớ aria-label.") },
             { name: "render", type: "ReactElement", note: t("Base UI: swap the element, e.g. for an <a>.", "Base UI: đổi thẻ gốc, ví dụ thành <a>.") },
             { name: "…", type: "button props", note: "disabled, onClick, type…" },
           ]}

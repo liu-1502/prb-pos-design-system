@@ -9,7 +9,7 @@ Hai phần: **Design System** (token, component, mẫu, cây chọn component) v
 
 ## Quy trình
 
-1. **Đọc `references/rules.md` trước tiên**: bảy điều không thương lượng và cây chọn component theo tình huống. Áp dụng nguyên văn; không đổi sang component khác vì tiện hơn.
+1. **Đọc `references/rules.md` trước tiên**: tám điều không thương lượng và cây chọn component theo tình huống. Áp dụng nguyên văn; không đổi sang component khác vì tiện hơn.
 2. Lấy màu, cỡ chữ, bo góc, bóng từ `references/tokens.md`. Chỉ dùng class ngữ nghĩa có trong file đó.
 3. Tra `references/components.md` để biết import, props và ví dụ của từng component, mẫu.
 4. Mọi chữ trên UI theo `references/ux-writing.md`.

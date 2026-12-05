@@ -1,0 +1,41 @@
+/* Docs site only (not in the registry). Syntax colours for code blocks
+   (sugar-high), taken from DS text tokens so dark mode follows on its own.
+   The DS has no syntax palette; this mapping is the docs' choice. Only
+   tokens that reach AA (4.5:1) on the block's white ground in both themes:
+   success (3.3:1 in light) is left out, and the block is bg-light, not
+   neutral-50, where error and informative fall just short. */
+.code-hl {
+  --sh-keyword: var(--ds-text-error);
+  --sh-class: var(--ds-text-brand);
+  --sh-entity: var(--ds-text-brand);
+  --sh-property: var(--ds-text-dark);
+  --sh-string: var(--ds-text-informative);
+  --sh-jsxliterals: var(--ds-text-dark);
+  --sh-identifier: var(--ds-text-dark);
+  --sh-sign: var(--ds-text-neutral);
+  --sh-comment: var(--ds-text-neutral);
+}
+.code-hl .sh__token--comment {
+  font-style: italic;
+}
+
+/* Search: the heading a result opened flashes once, so the eye finds it. */
+@keyframes search-hit {
+  from {
+    background-color: var(--ds-bg-brand-pressed);
+    box-shadow: 0 0 0 6px var(--ds-bg-brand-pressed);
+  }
+  to {
+    background-color: transparent;
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+.search-hit {
+  border-radius: 4px;
+  animation: search-hit 1.6s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-hit {
+    animation: none;
+  }
+}

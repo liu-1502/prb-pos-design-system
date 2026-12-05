@@ -117,9 +117,12 @@ export function StatesPage() {
   const t = useT();
   return (
     <DocPage
-      title="Empty, error, loading"
-      imports={imp("EmptyState, ErrorState, LoadingRows", "states")}
-      lead={t("Every list has all three states. Copy follows UX writing.", "Mỗi danh sách có đủ ba trạng thái. Chữ theo UX writing.")}
+      title={t("States and results", "Trạng thái và kết quả")}
+      imports={`${imp("EmptyState, ErrorState, LoadingRows", "states")}\n${imp("StateIllustration, StateResult", "state-illustration")}`}
+      lead={t(
+        "Every list has its empty, error and loading states; a finished action can end on a success, fail or warning result. Copy follows UX writing.",
+        "Mỗi danh sách có đủ trạng thái rỗng, lỗi, đang tải; một thao tác xong có thể kết thúc bằng kết quả thành công, thất bại hoặc cảnh báo. Chữ theo UX writing.",
+      )}
     >
       <Section title={t("Empty", "Rỗng")}>
         <Ex name="StateEmpty" />
@@ -129,6 +132,34 @@ export function StatesPage() {
       </Section>
       <Section title={t("Loading", "Đang tải")}>
         <Ex name="StateLoading" />
+      </Section>
+      <Section
+        title={t("Result illustrations", "Hình minh họa kết quả")}
+        description={t(
+          "Success, fail, warning: the till's three illustrations, 120px, over a centred result. Decorative (alt is empty): the words carry the meaning.",
+          "Thành công, thất bại, cảnh báo: ba hình minh họa của till, 120px, đặt trên một kết quả căn giữa. Chỉ để trang trí (alt rỗng): chữ bên cạnh mới mang nghĩa.",
+        )}
+      >
+        <Ex name="StateIllustrations" />
+        <DoDont
+          dos={[
+            t("Use them on a centred result: StateResult, or ConfirmDialog for warnings.", "Dùng trên kết quả căn giữa: StateResult, hoặc ConfirmDialog khi cảnh báo."),
+            t("Copy public/img/state-*.png into your app's public/img.", "Chép public/img/state-*.png vào public/img của app."),
+          ]}
+          donts={[
+            t("Put one in a toast, an inline alert or a table.", "Đặt hình vào toast, alert trong dòng hay bảng."),
+            t("Let the picture say what happened without words.", "Để hình tự nói chuyện gì xảy ra mà không có chữ."),
+          ]}
+        />
+      </Section>
+      <Section title={t("Success", "Thành công")}>
+        <Ex name="StateResultSuccess" />
+      </Section>
+      <Section title={t("Fail", "Thất bại")} description={t('role="alert", so screen readers announce it at once.', 'role="alert", để screen reader đọc ngay.')}>
+        <Ex name="StateResultFail" />
+      </Section>
+      <Section title={t("Warning", "Cảnh báo")}>
+        <Ex name="StateResultWarning" />
       </Section>
       <Section title={t("Copy", "Chữ")}>
         <PropsTable
@@ -193,6 +224,37 @@ export function PanelPage() {
             { name: "StatTile delta", type: "number | null", note: t("A ratio: 0.062 → +6.2%, green or red by sign.", "Tỉ lệ: 0.062 → +6.2%, xanh/đỏ theo dấu.") },
             { name: "StatTile tone", type: '"default" | "error"' },
             { name: "Panel title / description / actions / divided", type: "—" },
+          ]}
+        />
+      </Section>
+    </DocPage>
+  );
+}
+
+export function AvatarPage() {
+  const t = useT();
+  return (
+    <DocPage
+      title="Avatar"
+      imports={imp("Avatar, AvatarFallback, initials", "avatar")}
+      lead={t(
+        "A person's initials in a circle: the account menu, staff lists, who made a change. Round (rounded-full), 12px semibold.",
+        "Chữ cái đầu tên một người trong vòng tròn: menu tài khoản, danh sách nhân viên, người thực hiện thay đổi. Bo tròn (rounded-full), chữ 12px đậm.",
+      )}
+    >
+      <Section title={t("Tone and size", "Tông và cỡ")}>
+        <Ex name="AvatarTones" />
+      </Section>
+      <Section title={t("Beside a name", "Cạnh tên")} description={t("The name always shows beside it; the avatar alone doesn't say who.", "Luôn có tên bên cạnh; avatar đứng một mình không cho biết là ai.")}>
+        <Ex name="AvatarList" />
+      </Section>
+      <Section title="Props">
+        <PropsTable
+          rows={[
+            { name: "tone", type: '"tint" | "warm"', default: '"tint"', note: t("tint: brand on its pale fill. warm: dark on grey.", "tint: chữ brand trên nền brand nhạt. warm: chữ đậm trên nền xám.") },
+            { name: "size", type: '"default" | "sm"', default: '"default"', note: t("24px; sm 20px.", "24px; sm 20px.") },
+            { name: "AvatarFallback", type: "children", note: t("What shows inside: the initials.", "Phần hiện bên trong: chữ cái đầu.") },
+            { name: "initials(name)", type: "string", note: t("First letter of the first two words: “Aisyah Rahman” → AR.", "Chữ cái đầu của hai từ đầu: “Aisyah Rahman” → AR.") },
           ]}
         />
       </Section>

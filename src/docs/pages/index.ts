@@ -1,10 +1,10 @@
-import { AssistantPage, FilterBarPage, PageHeaderPage, PanelPage, SetupPagePage, StatesPage, TablePage } from "./patterns";
+import { AssistantPage, AvatarPage, FilterBarPage, PageHeaderPage, PanelPage, SetupPagePage, StatesPage, TablePage } from "./patterns";
 import {
   BadgePage, ButtonPage, CheckboxSwitchPage, DatePickerPage, DialogPage, FieldPage, MenuPage, SelectPage, TabsPage, ToastPage, TooltipPage,
 } from "./components";
 import { Colors, Decisions, Elevation, IconsPage, Spacing, Typography } from "./foundations";
 import { DarkModePage } from "./dark-mode";
-import { RulesPage, SkillPage, UxWritingPage } from "./guides";
+import { FormatPage, RulesPage, SkillPage, UxWritingPage } from "./guides";
 import { Home, Install } from "./start";
 
 export const PAGES: Record<string, () => React.ReactNode> = {
@@ -35,7 +35,9 @@ export const PAGES: Record<string, () => React.ReactNode> = {
   "/setup": SetupPagePage,
   "/panel": PanelPage,
   "/assistant": AssistantPage,
+  "/avatar": AvatarPage,
   "/rules": RulesPage,
   "/ux-writing": UxWritingPage,
+  "/format": FormatPage,
   "/skill": SkillPage,
 };

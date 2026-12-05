@@ -10,7 +10,7 @@ export type ButtonVariant =
   | "ghost"
   | "plain"
   | "destructive";
-export type ButtonSize = "default" | "compact";
+export type ButtonSize = "default" | "compact" | "icon" | "icon-compact";
 
 /*
  * The button keeps the original console's look — borders, the raised bevel —
@@ -39,9 +39,13 @@ const sizes: Record<ButtonSize, string> = {
   default:
     "h-10 rounded-xl px-4 py-2 text-sm leading-[1.25] has-[[data-slot=button-arrow]]:pr-2 has-[[data-slot=button-arrow]]:pl-3",
   compact: "h-8 rounded-xl px-3 text-sm leading-[1.25]",
+  // An icon alone is a square at the same heights: 40 anywhere, 32 only in a
+  // table row. Give it an aria-label.
+  icon: "size-10 rounded-xl p-0 text-sm",
+  "icon-compact": "size-8 rounded-xl p-0 text-sm",
 };
 
-/** The raised look only applies at the default size. */
+/** The raised look only applies at the full (40px) sizes. */
 const bevels: Partial<Record<ButtonVariant, string>> = {
   primary:
     "bevel-primary text-shadow-button hover:shadow-flat active:bevel-primary-active data-disabled:shadow-flat data-disabled:text-shadow-none",
@@ -62,7 +66,7 @@ export function buttonClasses(
     base,
     variants[variant],
     sizes[size],
-    size === "default" && bevels[variant],
+    (size === "default" || size === "icon") && bevels[variant],
     className,
   );
 }

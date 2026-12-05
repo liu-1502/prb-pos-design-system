@@ -10,6 +10,7 @@ import { Select } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "@/components/ui/toast";
 import { AiSparkle } from "@/components/patterns/ai-sparkle";
+import { Avatar, AvatarFallback, initials } from "@/components/patterns/avatar";
 import { FilterBar, SearchInput } from "@/components/patterns/filter-bar";
 import { TablePagination } from "@/components/patterns/pagination";
 import { Panel } from "@/components/patterns/panel";
@@ -17,6 +18,7 @@ import { RowAction, RowMenuTrigger } from "@/components/patterns/row-action";
 import { ROW_LINK, RowChevron, useRowLink } from "@/components/patterns/row-link";
 import { SetupBlock, SetupField, SetupPage, SetupRow, SetupSection, SetupSegmented, StatusDot } from "@/components/patterns/setup";
 import { StatTile } from "@/components/patterns/stat-tile";
+import { StateIllustration, StateResult } from "@/components/patterns/state-illustration";
 import { EmptyState, ErrorState, LoadingRows, PageHeader } from "@/components/patterns/states";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/patterns/table";
 import { formatCount, formatMoney } from "@/lib/format";
@@ -73,8 +75,10 @@ export function TableBasic() {
           {DISHES.map((d) => (
             <TableRow key={d.id} {...rowLink("/table")}>
               <TableCell>
-                <a href="#/table" className={ROW_LINK}>{d.name}</a>
-                {!d.active && <StatusBadge tone="warning">Not on sale</StatusBadge>}
+                <div className="flex flex-wrap items-center gap-2">
+                  <a href="#/table" className={ROW_LINK}>{d.name}</a>
+                  {!d.active && <StatusBadge tone="warning">Not on sale</StatusBadge>}
+                </div>
               </TableCell>
               <TableCell mono>{d.code}</TableCell>
               <TableCell emphasis="quiet">{d.category}</TableCell>
@@ -122,8 +126,10 @@ export function TableActions() {
               <TableCell emphasis="strong">{c.name}</TableCell>
               <TableCell align="right" mono>{c.dishes}</TableCell>
               <TableCell align="right">
-                <RowAction kind="edit" onClick={() => toast.info(`Edit ${c.name}`)} />
-                <RowAction kind="archive" onClick={() => toast.success(`${c.name} archived`)} />
+                <div className="flex justify-end gap-2">
+                  <RowAction kind="edit" aria-label={`Edit ${c.name}`} onClick={() => toast.info(`Edit ${c.name}`)} />
+                  <RowAction kind="archive" aria-label={`Archive ${c.name}`} onClick={() => toast.success(`${c.name} archived`)} />
+                </div>
               </TableCell>
             </TableRow>
           ))}
@@ -211,6 +217,59 @@ export function StateLoading() {
   );
 }
 
+export function StateIllustrations() {
+  return (
+    <div className="grid w-full grid-cols-3 gap-4 max-sm:grid-cols-1">
+      {(["success", "fail", "warning"] as const).map((kind) => (
+        <div key={kind} className="flex flex-col items-center gap-2">
+          <StateIllustration kind={kind} />
+          <code className="text-xs text-neutral">kind="{kind}"</code>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function StateResultSuccess() {
+  return (
+    <div className="w-full py-4">
+      <StateResult kind="success" title="Prices updated" actions={<Button variant="plain">Done</Button>}>
+        3 dishes now cost RM 5.50 at 4 outlets.
+      </StateResult>
+    </div>
+  );
+}
+
+export function StateResultFail() {
+  return (
+    <div className="w-full py-4">
+      <StateResult
+        kind="fail"
+        role="alert"
+        title="Could not send the menu"
+        actions={
+          <>
+            <Button variant="plain">Cancel</Button>
+            <Button>Try again</Button>
+          </>
+        }
+      >
+        The outlets didn't get the new prices. Check the connection, then try again.
+      </StateResult>
+    </div>
+  );
+}
+
+export function StateResultWarning() {
+  return (
+    <div className="w-full py-4">
+      <StateResult kind="warning" title="2 dishes not on sale" actions={<Button variant="outline">Review dishes</Button>}>
+        Kopi O and Teh Tarik have no recipe yet, so the tills can't sell them.
+      </StateResult>
+    </div>
+  );
+}
+
 export function SetupBasic() {
   const [name, setName] = useState("PRB Suria KLCC");
   const [mode, setMode] = useState<"cloud" | "hub">("hub");
@@ -275,5 +334,46 @@ export function AssistantLauncher() {
       <span className="min-w-0 flex-1 truncate text-sm font-medium text-dark">Ask assistant</span>
       <kbd className="rounded-md border border-neutral px-1.5 text-xs text-neutral">⌘J</kbd>
     </button>
+  );
+}
+
+export function AvatarTones() {
+  return (
+    <>
+      <Avatar tone="tint">
+        <AvatarFallback>{initials("Aisyah Rahman")}</AvatarFallback>
+      </Avatar>
+      <Avatar tone="warm">
+        <AvatarFallback>{initials("Daniel Tan")}</AvatarFallback>
+      </Avatar>
+      <Avatar tone="tint" size="sm">
+        <AvatarFallback>{initials("Priya Nair")}</AvatarFallback>
+      </Avatar>
+      <Avatar tone="warm" size="sm">
+        <AvatarFallback>{initials("Wei Ling")}</AvatarFallback>
+      </Avatar>
+    </>
+  );
+}
+
+export function AvatarList() {
+  const staff = [
+    { name: "Aisyah Rahman", role: "Manager" },
+    { name: "Daniel Tan", role: "Cashier" },
+  ];
+  return (
+    <ul className="flex w-full max-w-sm flex-col divide-y divide-neutral">
+      {staff.map((p) => (
+        <li key={p.name} className="flex items-center gap-3 py-2.5">
+          <Avatar>
+            <AvatarFallback>{initials(p.name)}</AvatarFallback>
+          </Avatar>
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="truncate text-sm font-medium text-dark">{p.name}</span>
+            <span className="truncate text-xs text-neutral">{p.role}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }

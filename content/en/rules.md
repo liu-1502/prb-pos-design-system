@@ -2,15 +2,16 @@
 
 Read this before building a screen. Every rule has a reason; when one doesn't fit the screen you're building, ask the DS owner rather than working around it.
 
-## Seven non-negotiables
+## Eight non-negotiables
 
 1. **Semantic classes only.** `text-dark`, `bg-brand`, `border-neutral`, `bg-surface-error`. No colour codes (`#0b5144`, `text-[#262626]`), no Tailwind palette (`text-gray-500` doesn't exist: the palette is off).
 2. **Use the DS components** for everything the DS has: buttons, inputs, selects, date picking, checkboxes, switches, tabs, badges, dialogs, menus, tooltips, toasts, tables. Don't rebuild them from a bare `<button>` or `<select>`.
 3. **Light is the default; dark is the `.dark` class on `<html>`.** Every token has a dark value, so components need no `dark:` classes. Don't write `dark:bg-…` in a component; if a colour is missing, add a token in `theme.css`.
 4. **UI copy is English**, written by [UX writing](#/ux-writing): sentence case, buttons are verbs, errors say how to fix.
-5. **Everything clickable has a focus ring** (`focus-visible:focus-ring`) and a 40px target at the default size (32px only for buttons in a table row, `size="compact"`).
+5. **Everything clickable has a focus ring** (`focus-visible:focus-ring`) and a 40px target at the default size (32px only for buttons in a table row, `size="compact"`). A button with only an icon is square: `size="icon"` (40), or `size="icon-compact"` (32) in a table row.
 6. **Money, dates and numbers go through `@/lib/format`.** `formatMoney("4.5")` → `RM 4.50`; `formatDate` → `3 Dec 2026`; time zone Asia/Kuala_Lumpur. Never build the string yourself.
 7. **One object, one hue.** A warning state colours the whole object in warning; don't mix the brand with a status colour on one card.
+8. **Icons are Lucide only** (`lucide-react`, 2px stroke): 16 in buttons and tables, 18 for icon-only buttons and the sidebar. No other icon set, no hand-drawn SVG icons. Flags and illustrations aren't icons.
 
 ## Picking a component
 
@@ -85,8 +86,7 @@ Read this before building a screen. Every rule has a reason; when one doesn't fi
 - No horizontal scrolling: when the table doesn't fit, `Table` turns into cards; keep few columns so that happens rarely.
 - 20 rows per page; counts use `formatCount(n, ["dish", "dishes"])`.
 
-## Spacing and grid
+## Spacing, radius, shadow
 
-- 4px steps. Inside a block: 8, 12, 16. Between blocks: 24. Page margin: 24 (tablet), 16 (phone).
-- Radius: inputs, buttons, popups, tables 12 (`rounded-xl`); settings blocks 16 (`rounded-2xl`); badges, menu items 8 (`rounded-lg`).
-- Shadow: only popups, dialogs, tooltips (`shadow-modal`) and toasts (`shadow-toast`). Cards and tables use a border, not a shadow.
+- 4px steps: 8 to 16 inside a block, 24 between blocks, page margin 24 on a tablet and 16 on a phone. Every case is on [Spacing](#/spacing).
+- Cards and tables take a border, not a shadow; only floating layers (popups, dialogs, toasts) have one. Radius: 12 for buttons, inputs, popups and tables, 16 for settings blocks and dialogs, 8 for badges and menu items; the full list is on [Radius and shadow](#/elevation).

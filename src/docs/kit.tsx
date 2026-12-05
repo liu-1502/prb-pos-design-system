@@ -1,6 +1,7 @@
 /* Building blocks of the docs site, made from the DS itself. */
 import { CheckIcon, CopyIcon, XIcon } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { highlight } from "sugar-high";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsPanel, TabsTab } from "@/components/ui/tabs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/patterns/table";
@@ -29,6 +30,9 @@ export function DocPage({
   );
 }
 
+/** A heading's anchor: the same rule as Markdown headings, so search can link to either. */
+export const slug = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+
 export function Section({
   title,
   id,
@@ -41,7 +45,7 @@ export function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="flex scroll-mt-20 flex-col gap-4">
+    <section id={id ?? slug(title)} className="flex scroll-mt-20 flex-col gap-4">
       <div>
         <h2 className="text-lg font-semibold text-dark">{title}</h2>
         {description && <p className="mt-1 text-sm text-neutral">{description}</p>}
@@ -70,14 +74,15 @@ export function sourceOf(raw: string, name: string) {
 export function Code({ children, className }: { children: string; className?: string }) {
   const t = useT();
   const [copied, setCopied] = useState(false);
+  const html = useMemo(() => highlight(children), [children]);
   return (
     <div className={cn("group relative", className)}>
-      <pre className="overflow-x-auto rounded-xl border border-neutral bg-neutral-50 p-4 font-mono text-xs leading-5 text-dark">
-        <code>{children}</code>
+      <pre className="overflow-x-auto rounded-xl border border-neutral bg-light p-4 font-mono text-xs leading-5 text-dark">
+        <code className="code-hl" dangerouslySetInnerHTML={{ __html: html }} />
       </pre>
       <Button
         variant="plain"
-        size="compact"
+        size="icon-compact"
         aria-label={copied ? t("Copied", "Đã chép") : t("Copy code", "Chép code")}
         className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
         onClick={() => {

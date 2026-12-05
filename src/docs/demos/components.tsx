@@ -41,8 +41,8 @@ export function ButtonIcons() {
         <UploadIcon size={16} aria-hidden="true" />
         Import CSV
       </Button>
-      <Button variant="plain" size="compact" aria-label="Edit Nasi Lemak">
-        <PencilIcon size={16} />
+      <Button variant="plain" size="icon" aria-label="Edit Nasi Lemak">
+        <PencilIcon size={18} aria-hidden="true" />
       </Button>
       <Button size="compact" variant="plain">Compact</Button>
       <Button disabled>Disabled</Button>
@@ -271,8 +271,8 @@ export function MenuBasic() {
 export function TooltipBasic() {
   return (
     <Tooltip content="Edit Nasi Lemak">
-      <Button variant="plain" size="compact" aria-label="Edit Nasi Lemak">
-        <PencilIcon size={16} />
+      <Button variant="plain" size="icon" aria-label="Edit Nasi Lemak">
+        <PencilIcon size={18} aria-hidden="true" />
       </Button>
     </Tooltip>
   );
