@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "type": "registry:ui",
+  "title": "field",
+  "description": "",
+  "dependencies": [],
+  "registryDependencies": [
+    "@prb/prb-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/field.tsx",
+      "type": "registry:ui",
+      "content": "import { useId } from \"react\";\n\ntype Render = (props: {\n  id: string;\n  errorId: string;\n  describedBy: string | undefined;\n  invalid: boolean;\n}) => React.ReactNode;\n\nexport function Field({\n  label,\n  error = null,\n  hint = null,\n  children,\n}: {\n  label: React.ReactNode;\n  error?: string | null;\n  hint?: React.ReactNode;\n  children: Render;\n}) {\n  const uid = useId();\n  const errorId = `${uid}-error`;\n  const hintId = `${uid}-hint`;\n\n  return (\n    <div data-slot=\"field\" className=\"flex flex-col gap-1.5\">\n      <label htmlFor={uid} className=\"text-sm font-semibold text-dark\">\n        {label}\n      </label>\n      {children({\n        id: uid,\n        errorId,\n        describedBy: error === null ? (hint === null ? undefined : hintId) : errorId,\n        invalid: error !== null,\n      })}\n      {error === null ? (\n        hint !== null && (\n          <p id={hintId} className=\"text-xs text-neutral\">\n            {hint}\n          </p>\n        )\n      ) : (\n        <p id={errorId} className=\"text-xs font-medium text-error\">\n          {error}\n        </p>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ]
+}

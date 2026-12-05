@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "tooltip",
+  "description": "02_Whitelabel Base › Tooltip (1624:27681), Style=Dark: #262626, radius 8,",
+  "dependencies": [
+    "@base-ui/react@1.9.0"
+  ],
+  "registryDependencies": [
+    "@prb/prb-lib",
+    "@prb/prb-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/tooltip.tsx",
+      "type": "registry:ui",
+      "content": "import { Tooltip as BaseTooltip } from \"@base-ui/react/tooltip\";\nimport { cn } from \"@/lib/utils\";\n\n/**\n * 02_Whitelabel Base › Tooltip (1624:27681), Style=Dark: #262626, radius 8,\n * padding 8, white 14px regular text, a 10×6 arrow, the DS's 0 0 8 shadow.\n * Wraps one element that already has an accessible name (aria-label); the\n * tooltip repeats that name for sighted mouse users.\n */\nexport function TooltipProvider({ children }: { children: React.ReactNode }) {\n  return <BaseTooltip.Provider delay={300}>{children}</BaseTooltip.Provider>;\n}\n\nexport function Tooltip({\n  content,\n  side = \"top\",\n  children,\n}: {\n  content: React.ReactNode;\n  side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n  children: React.ReactElement<Record<string, unknown>>;\n}) {\n  return (\n    <BaseTooltip.Root>\n      <BaseTooltip.Trigger render={children} />\n      <BaseTooltip.Portal>\n        <BaseTooltip.Positioner side={side} sideOffset={8} className=\"z-50\">\n          <BaseTooltip.Popup\n            className={cn(\n              \"rounded-lg bg-dark p-2 text-sm leading-6 font-normal whitespace-nowrap text-light shadow-modal\",\n              \"origin-(--transform-origin) transition-[opacity,scale] duration-100 ease-out data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0\",\n            )}\n          >\n            {content}\n            <BaseTooltip.Arrow className=\"data-[side=bottom]:-top-1.5 data-[side=left]:-right-2.5 data-[side=left]:rotate-90 data-[side=right]:-left-2.5 data-[side=right]:-rotate-90 data-[side=top]:-bottom-1.5 data-[side=top]:rotate-180\">\n              <svg width=\"10\" height=\"6\" viewBox=\"0 0 10 6\" aria-hidden=\"true\">\n                <path d=\"M4.2.9a1 1 0 0 1 1.6 0L10 6H0z\" className=\"fill-current\" />\n              </svg>\n            </BaseTooltip.Arrow>\n          </BaseTooltip.Popup>\n        </BaseTooltip.Positioner>\n      </BaseTooltip.Portal>\n    </BaseTooltip.Root>\n  );\n}\n"
+    }
+  ]
+}

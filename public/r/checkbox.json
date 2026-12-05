@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "type": "registry:ui",
+  "title": "checkbox",
+  "description": "",
+  "dependencies": [
+    "@base-ui/react@1.9.0",
+    "lucide-react@1.73.0"
+  ],
+  "registryDependencies": [
+    "@prb/prb-lib",
+    "@prb/prb-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/checkbox.tsx",
+      "type": "registry:ui",
+      "content": "import { CheckIcon } from \"lucide-react\";\nimport { Checkbox as BaseCheckbox } from \"@base-ui/react/checkbox\";\nimport { cn } from \"@/lib/utils\";\n\nexport function Checkbox({\n  className,\n  size = \"default\",\n  ...props\n}: React.ComponentProps<typeof BaseCheckbox.Root> & {\n  size?: \"default\" | \"sm\";\n}) {\n  const tick = 12;\n  return (\n    <BaseCheckbox.Root\n      data-slot=\"checkbox\"\n      data-size={size}\n      className={cn(\n        // 02_Whitelabel Base › checkbox, Size=16px: r4, 1px border_neutral, hover\n        // border_brand, checked bg_brand with no border, disabled bg_disable.\n        \"peer flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-neutral bg-light transition-control outline-none hover:border-brand focus-visible:focus-ring data-checked:border-transparent data-checked:bg-brand data-disabled:cursor-not-allowed data-disabled:border-disable data-disabled:bg-disable data-indeterminate:border-transparent data-indeterminate:bg-brand\",\n        className,\n      )}\n      {...props}\n    >\n      <BaseCheckbox.Indicator\n        data-slot=\"checkbox-indicator\"\n        className=\"group/indicator flex items-center justify-center text-light data-disabled:text-neutral\"\n      >\n        <CheckIcon\n          size={tick}\n          strokeWidth={3.5}\n          aria-hidden=\"true\"\n          className=\"group-data-indeterminate/indicator:hidden\"\n        />\n        <span\n          data-slot=\"checkbox-dash\"\n          className={cn(\n            \"hidden rounded-full bg-current group-data-indeterminate/indicator:block\",\n            \"h-0.5 w-2\",\n          )}\n        />\n      </BaseCheckbox.Indicator>\n    </BaseCheckbox.Root>\n  );\n}\n"
+    }
+  ]
+}

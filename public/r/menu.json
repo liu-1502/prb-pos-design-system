@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu",
+  "type": "registry:ui",
+  "title": "menu",
+  "description": "",
+  "dependencies": [
+    "@base-ui/react@1.9.0"
+  ],
+  "registryDependencies": [
+    "@prb/prb-lib",
+    "@prb/prb-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/ui/menu.tsx",
+      "type": "registry:ui",
+      "content": "import { Menu as BaseMenu } from \"@base-ui/react/menu\";\nimport { cn } from \"@/lib/utils\";\n\nexport function Menu(props: React.ComponentProps<typeof BaseMenu.Root>) {\n  return <BaseMenu.Root {...props} />;\n}\n\nexport function MenuTrigger(\n  props: React.ComponentProps<typeof BaseMenu.Trigger>,\n) {\n  return <BaseMenu.Trigger data-slot=\"menu-trigger\" {...props} />;\n}\n\nexport function MenuContent({\n  className,\n  side = \"bottom\",\n  sideOffset = 8,\n  align = \"start\",\n  ...props\n}: React.ComponentProps<typeof BaseMenu.Popup> & {\n  side?: \"top\" | \"bottom\" | \"left\" | \"right\";\n  sideOffset?: number;\n  align?: \"start\" | \"center\" | \"end\";\n}) {\n  return (\n    <BaseMenu.Portal>\n      <BaseMenu.Positioner\n        side={side}\n        sideOffset={sideOffset}\n        align={align}\n        className=\"isolate z-50 outline-none\"\n      >\n        <BaseMenu.Popup\n          data-slot=\"menu-content\"\n          className={cn(\n            \"w-[220px] max-w-(--available-width) origin-(--transform-origin) popup p-1 transition-[opacity,transform] duration-100 outline-none data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0\",\n            className,\n          )}\n          {...props}\n        />\n      </BaseMenu.Positioner>\n    </BaseMenu.Portal>\n  );\n}\n\nexport function MenuItem({\n  className,\n  variant = \"default\",\n  ...props\n}: React.ComponentProps<typeof BaseMenu.Item> & {\n  variant?: \"default\" | \"danger\";\n}) {\n  return (\n    <BaseMenu.Item\n      data-slot=\"menu-item\"\n      data-variant={variant}\n      className={cn(\n        \"flex h-10 cursor-pointer items-center gap-3 rounded-lg px-2 font-sans text-sm text-dark transition-[background-color] duration-100 ease-in outline-none select-none data-disabled:cursor-not-allowed data-disabled:text-disable data-highlighted:bg-neutral-100 data-[variant=danger]:text-error data-[variant=danger]:data-highlighted:bg-surface-error [&>svg]:size-4 [&>svg]:shrink-0\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nexport function MenuSeparator({\n  className,\n  ...props\n}: React.ComponentProps<typeof BaseMenu.Separator>) {\n  return (\n    <BaseMenu.Separator\n      data-slot=\"menu-separator\"\n      className={cn(\"mx-2 my-1 h-px bg-line\", className)}\n      {...props}\n    />\n  );\n}\n"
+    }
+  ]
+}

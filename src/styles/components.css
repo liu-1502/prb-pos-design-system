@@ -1,0 +1,272 @@
+/* PRB POS Design System: component CSS that classes cannot express (tables that turn into cards, the field clear button, the assistant layer). Import after theme.css. */
+/* ---------------------------------------------------------------------------
+   Tables as cards. When a table no longer fits its column (Table measures it,
+   components/table.tsx), each row becomes a card: the first column is the
+   card's title across the top, the other cells are fields in a grid (as
+   many columns as fit, 120px each at least, so two on a phone), each the
+   column's header in small grey type over the value; empty fields are left
+   out, and the row's actions take the last free column, bottom right. The header row is hidden; its
+   names are the labels.
+   --------------------------------------------------------------------------- */
+[data-layout="cards"] {
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+[data-layout="cards"] > table,
+[data-layout="cards"] > table > tbody {
+  display: block;
+  width: 100%;
+}
+[data-layout="cards"] > table > thead {
+  display: none;
+}
+[data-layout="cards"] > table > tbody > tr {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 8px 12px;
+  margin-bottom: 8px;
+  padding: 16px;
+  border: 1px solid var(--ds-border-neutral);
+  border-radius: 12px;
+  background: var(--ds-bg-light);
+}
+[data-layout="cards"] > table > tbody > tr:last-child {
+  margin-bottom: 0;
+}
+/* A field: its label in small grey type over the value. */
+[data-layout="cards"] > table > tbody > tr > td {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+[data-layout="cards"] > table > tbody > tr > td > * {
+  max-width: 100%;
+  min-width: 0;
+}
+/* A field with nothing in it ("—") is left out of the card. */
+[data-layout="cards"] > table > tbody > tr > td[data-empty="true"]:not(:first-child) {
+  display: none;
+}
+[data-layout="cards"] > table > tbody > tr > td::before {
+  content: attr(data-label);
+  color: var(--ds-text-neutral);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+[data-layout="cards"] > table > tbody > tr > td[data-label=""]::before,
+[data-layout="cards"] > table > tbody > tr > td:first-child::before {
+  content: none;
+}
+[data-layout="cards"] > table > tbody > tr > td[data-wide="true"] {
+  grid-column: 1 / -1;
+}
+/* The first column is the card's title, across the card. */
+[data-layout="cards"] > table > tbody > tr > td:first-child {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+/* In a card the label is the grey part, so every value reads in the main
+   ink — values a table row sets quiet turn full strength here — except a
+   date or time, which stays the least emphasis of all: regular, grey. A card
+   whose first column is a time keeps it as a grey line across the top and
+   takes its title from the next column. */
+[data-layout="cards"] > table > tbody > tr > td[data-emphasis="quiet"] {
+  color: var(--ds-text-dark);
+}
+[data-layout="cards"] > table > tbody > tr > td[data-time="true"] {
+  color: var(--ds-text-neutral);
+  font-weight: 400;
+}
+[data-layout="cards"] > table > tbody > tr > td[data-time="true"]:first-child + td {
+  grid-column: 1 / -1;
+  font-weight: 600;
+}
+[data-layout="cards"] > table > tbody > tr > td[data-time="true"]:first-child + td::before {
+  content: none;
+}
+/* The row's actions take the last column of the row they land on, at its
+   bottom right, instead of a row of their own. */
+[data-layout="cards"] > table > tbody > tr > td[data-label=""]:last-child:not(:first-child) {
+  grid-column-end: -1;
+  align-self: end;
+  align-items: flex-end;
+}
+/* On a phone the actions get a row of their own under a hairline, and the
+   buttons share it equally; on a tablet they stay in the last free column. */
+@media (max-width: 639px) {
+  [data-layout="cards"] > table > tbody > tr > td[data-label=""]:last-child:not(:first-child) {
+    grid-column: 1 / -1;
+    align-self: stretch;
+    align-items: stretch;
+    margin-top: 4px;
+    padding-top: 12px;
+    border-top: 1px solid var(--ds-border-neutral);
+  }
+  [data-layout="cards"] > table > tbody > tr > td[data-label=""]:last-child:not(:first-child) > * {
+    display: flex;
+    width: 100%;
+    gap: 8px;
+  }
+  [data-layout="cards"] > table > tbody > tr > td[data-label=""]:last-child:not(:first-child) > :is(button, a),
+  [data-layout="cards"] > table > tbody > tr > td[data-label=""]:last-child:not(:first-child) > * > :is(button, a) {
+    flex: 1 1 0;
+    width: auto;
+    /* A full-width button is the DS's 40px default size, not the 32px a
+       table row uses, so it isn't a thin strip. */
+    height: 40px;
+    margin-block: 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  /* A lone button sits straight in the (column) cell: full width, its own
+     height, not stretched or shrunk along the column. */
+  [data-layout="cards"] > table > tbody > tr > td[data-label=""]:last-child:not(:first-child) > :is(button, a) {
+    flex: none;
+    width: 100%;
+  }
+}
+
+/* A row whose only action is a "more" menu (⋯): in a card, on a phone or a
+   tablet, the menu sits icon-only in the card's top right corner and the
+   title keeps clear of it. */
+[data-layout="cards"] > table > tbody > tr:has([data-row-menu]) {
+  position: relative;
+}
+[data-layout="cards"] > table > tbody > tr:has([data-row-menu]) > td:first-child {
+  padding-right: 40px;
+}
+[data-layout="cards"] > table > tbody > tr > td[data-label=""]:last-child:not(:first-child):has([data-row-menu]) {
+  /* auto placement, so it is positioned against the card's padding box and
+     not against a grid area */
+  grid-column: auto;
+  grid-row: auto;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+[data-layout="cards"] > table > tbody > tr > td[data-label=""]:last-child:not(:first-child):has([data-row-menu]) > [data-row-menu] {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+}
+
+/* In a table, an action cell (a column with no visible header) that holds a
+   single chevron, icon or button centres it; two or more stay right-aligned
+   as a group. A column whose rows have one button on some and several on
+   others marks its group data-align="start": left-aligned on every row, so
+   the buttons start at the same edge instead of jumping between centre and
+   right. */
+[data-slot="table-container"]:not([data-layout="cards"]) td[data-label=""]:not(:first-child):is(
+    :has(> :is(button, a, svg):only-child),
+    :has(> div:only-child:not([data-align="start"]) > :is(button, a):only-child)
+  ) {
+  text-align: center;
+}
+[data-slot="table-container"]:not([data-layout="cards"]) td[data-label=""]:not(:first-child) > div:only-child:not([data-align="start"]):has(> :is(button, a):only-child) {
+  justify-content: center;
+}
+/* Icons are blocks (preflight), so text-align can't centre one. */
+[data-slot="table-container"]:not([data-layout="cards"]) td[data-label=""]:not(:first-child) > svg:only-child {
+  margin-inline: auto;
+}
+
+/* An action column (no visible header) is only as wide as its buttons; the
+   columns with data share the rest. */
+[data-slot="table-container"]:not([data-layout="cards"]) td[data-label=""]:last-child:not(:first-child) {
+  width: 1px;
+  white-space: nowrap;
+}
+
+/* In a cell set strong, only the value is semibold: a grey note under or
+   beside it ("Set by hand", "No cost yet") stays regular. */
+td[data-emphasis="strong"] :is(.text-neutral, .text-neutral) {
+  font-weight: 400;
+}
+
+/* A text field's clear button shows while it has focus and holds something
+   (components/ui/input.tsx). Beside a unit (kg, %, hours) the unit moves left
+   to make room. The browser's own clear button on search fields is hidden. */
+[data-slot="input-wrap"]:focus-within:has(> input:not(:placeholder-shown)) > [data-slot="input-clear"] {
+  display: flex;
+}
+[data-slot="input-group"]:has([data-slot="input-suffix"]):focus-within:has(input:not(:placeholder-shown)) [data-slot="input-suffix"] {
+  right: 2.25rem;
+}
+[data-slot="input-group"]:has([data-slot="input-suffix"]):focus-within:has(input:not(:placeholder-shown)) [data-slot="input"] {
+  padding-right: 4.5rem;
+}
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  display: none;
+}
+
+
+/* The assistant's sparkle (the one on "Ask assistant") over the avatar's
+   top-right corner, at a third of its size so the small cross still reads. */
+.ai-s {
+  position: absolute;
+  left: 66%;
+  top: -8%;
+  width: 34%;
+  height: 34%;
+  overflow: visible;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+}
+/* "Ask assistant": a white pill ringed by a brand-green-to-gold gradient
+   (the gold of the assistant), with a sparkle in the same gradient.
+   Hover and open tint the inside from green to gold, faintly. Asked for by
+   design (02/12); the DS has no gradient of its own. */
+:root {
+  --ai-gradient: linear-gradient(90deg, var(--ds-ai-from), var(--ds-ai-to));
+}
+.ai-launch {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--ds-bg-light), var(--ds-bg-light)) padding-box,
+    var(--ai-gradient) border-box;
+}
+.ai-launch:hover,
+.ai-launch[aria-expanded="true"] {
+  background:
+    linear-gradient(90deg, var(--ds-bg-brand-pressed), var(--ds-ai-tint)) padding-box,
+    var(--ai-gradient) border-box;
+}
+@keyframes aiIdle {
+  0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+  22% { transform: translateY(-1px) rotate(-2.2deg) scale(1.03); }
+  48% { transform: translateY(0.5px) rotate(0deg) scale(1.05); }
+  74% { transform: translateY(-0.5px) rotate(2.2deg) scale(1.02); }
+}
+@keyframes aiBlink {
+  0%, 88% { transform: scaleY(0); }
+  91% { transform: scaleY(1); }
+  93.5% { transform: scaleY(1); }
+  96.5%, 100% { transform: scaleY(0); }
+}
+@keyframes aiStar {
+  0%, 46% { opacity: 0; transform: scale(0.4) rotate(-25deg); }
+  60% { opacity: 1; transform: scale(1.12) rotate(6deg); }
+  70%, 82% { opacity: 1; transform: scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: scale(0.4) rotate(18deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aiimg, .ai-lid, .ai-s { animation: none; }
+  .ai-s { opacity: 1; transform: none; }
+}
+

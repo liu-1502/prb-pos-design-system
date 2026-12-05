@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "ai-sparkle",
+  "type": "registry:component",
+  "title": "ai-sparkle",
+  "description": "The assistant's sparkle: a four-point star with a small cross, filled with",
+  "dependencies": [],
+  "registryDependencies": [
+    "@prb/prb-theme"
+  ],
+  "files": [
+    {
+      "path": "src/components/patterns/ai-sparkle.tsx",
+      "type": "registry:component",
+      "target": "~/src/components/patterns/ai-sparkle.tsx",
+      "content": "import { useId } from \"react\";\n\n/**\n * The assistant's sparkle: a four-point star with a small cross, filled with\n * the AI gradient (brand green to the gold of the assistant). The glyph is\n * centred in its box, so it sits true beside a label. One mark for the\n * assistant wherever it shows: on \"Ask assistant\", and as the star on the\n * assistant's avatar (`AiStar`).\n */\nexport function AiSparkle({\n  size = 22,\n  className,\n}: {\n  size?: number;\n  className?: string;\n}) {\n  const id = useId();\n  return (\n    <svg\n      width={size}\n      height={size}\n      viewBox=\"3 3 18 18\"\n      aria-hidden=\"true\"\n      className={className}\n    >\n      <defs>\n        <linearGradient id={id} x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n          <stop offset=\"0\" stopColor=\"var(--ds-bg-brand)\" />\n          <stop offset=\"1\" stopColor=\"var(--color-ai-gold)\" />\n        </linearGradient>\n      </defs>\n      <path\n        fill={`url(#${id})`}\n        d=\"M13.5 5.25c.7 4.6 2.9 6.8 7.5 7.5-4.6.7-6.8 2.9-7.5 7.5-.7-4.6-2.9-6.8-7.5-7.5 4.6-.7 6.8-2.9 7.5-7.5Z\"\n      />\n      <path fill={`url(#${id})`} d=\"M5 3.75h1v2h2v1H6v2H5v-2H3v-1h2Z\" />\n    </svg>\n  );\n}\n\n/**\n * The sparkle on the assistant's avatar, over its top-right corner (where the\n * gold star image sat). Put it inside a `relative` box the avatar fills; it\n * scales with that box (`.ai-s` in app.css).\n */\nexport function AiStar() {\n  return <AiSparkle className=\"ai-s\" />;\n}\n"
+    }
+  ]
+}
